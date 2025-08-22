@@ -1,0 +1,12 @@
+pandas 
+polars 
+pyarrow 
+duckdb 
+statsmodels 
+scikit-learn 
+pydantic 
+jsonschema 
+requests 
+tenacity 
+typer 
+rich

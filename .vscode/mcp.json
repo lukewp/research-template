@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"markitdown": {
+			"type": "stdio",
+			"command": "markitdown-mcp",
+		}
+	},
+	"inputs": []
+}

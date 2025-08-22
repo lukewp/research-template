@@ -1,0 +1,71 @@
+{
+  "name": "vscode-research-template",
+  "build": {
+    "dockerfile": "./Dockerfile",
+    "context": "."
+  },
+  "features": {
+		"ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true,
+      "installOhMyZshConfig": true,
+      "upgradePackages": true,
+      "nonFreePackages": true,
+      "username": "vscode",
+      "userUid": "1001",
+      "userGid": "1001"
+    },
+		"ghcr.io/devcontainers/features/git:1": {
+      "ppa": true,
+      "version": "latest"
+    },
+    "ghcr.io/jsburckhardt/devcontainer-features/uv:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "installTools": true,
+      "enableShared": true,
+      "installJupyterlab": true,
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": true,
+      "azureDnsAutoDetection": true,
+      "installDockerBuildx": true,
+      "installDockerComposeSwitch": true,
+      "version": "latest",
+      "dockerDashComposeVersion": "v2"
+    }
+	},
+ 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	// "forwardPorts": [5000, 5001],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "GitHub.vscode-pull-request-github",
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "REditorSupport.r",
+        "yahyabatulu.vscode-markdown-alert",
+        "bedirt.gpt-token-counter-live",
+        "mutantdino.resourcemonitor",
+        "usernamehw.errorlens",
+        "ms-azuretools.vscode-docker",
+        "tamasfe.even-better-toml"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.trimFinalNewlines": true,
+        "files.insertFinalNewline": true,
+        "github.copilot.editor.enableAutoCompletions": true,
+        "jupyter.askForKernelRestart": false
+      }
+    }
+  },
+  "mounts": [
+    //"source=${localWorkspaceFolder}/data,target=/workspace/data,type=bind"
+  ],
+  "remoteUser": "vscode",
+  "postCreateCommand": ".devcontainer/postCreateCommand.sh"
+}
